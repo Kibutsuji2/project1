@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  portainer_api:
+    image: datascientest/fastapi:1.0.0
+    container_name: portainer_api
+    ports:
+      - "8001:8000" 
+    networks:
+      - api_net
+
+  test_auth:
+    build: ./authentication
+    depends_on:
+      - portainer_api
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/logs
+    networks:
+      - api_net
+
+  test_authz:
+    build: ./authorization
+    depends_on:
+      - portainer_api
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/logs
+    networks:
+      - api_net
+
+  test_content:
+    build: ./content
+    depends_on:
+      - portainer_api
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/logs
+    networks:
+      - api_net
+
+networks:
+  api_net:

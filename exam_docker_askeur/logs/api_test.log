@@ -1,0 +1,114 @@
+
+============================
+      Content test
+============================
+
+Request done at "/v1/sentiment"
+| username="alice"
+| password="wonderland"
+| sentence="life is beautiful"
+
+Expected sentiment = 1
+Actual status     = SUCCESS
+
+============================
+      Content test
+============================
+
+Request done at "/v2/sentiment"
+| username="alice"
+| password="wonderland"
+| sentence="life is beautiful"
+
+Expected sentiment = 1
+Actual status     = SUCCESS
+
+============================
+      Content test
+============================
+
+Request done at "/v1/sentiment"
+| username="alice"
+| password="wonderland"
+| sentence="that sucks"
+
+Expected sentiment = -1
+Actual status     = SUCCESS
+
+============================
+      Content test
+============================
+
+Request done at "/v2/sentiment"
+| username="alice"
+| password="wonderland"
+| sentence="that sucks"
+
+Expected sentiment = -1
+Actual status     = SUCCESS
+
+============================
+    Authentication test
+============================
+
+request done at "/permissions"
+| username="alice"
+| password="wonderland"
+
+Expected result = 200
+Actual result   = 200
+
+==>  SUCCESS
+
+
+============================
+    Authorization test
+============================
+
+Request done at "/v1/sentiment"
+| username="alice"
+| password="wonderland"
+
+Expected result = 200
+Actual result   = 200
+
+==> SUCCESS
+
+============================
+    Authorization test
+============================
+
+Request done at "/v2/sentiment"
+| username="alice"
+| password="wonderland"
+
+Expected result = 200
+Actual result   = 200
+
+==> SUCCESS
+
+============================
+    Authorization test
+============================
+
+Request done at "/v1/sentiment"
+| username="bob"
+| password="builder"
+
+Expected result = 200
+Actual result   = 200
+
+==> SUCCESS
+
+============================
+    Authorization test
+============================
+
+Request done at "/v2/sentiment"
+| username="bob"
+| password="builder"
+
+Expected result = 403
+Actual result   = 403
+
+==> SUCCESS
